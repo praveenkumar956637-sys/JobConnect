@@ -1,0 +1,286 @@
+{
+  "roadmaps": [
+    {
+      "id": "flutter-developer",
+      "title": "Flutter Developer",
+      "summary": "Build mobile apps for Android and iOS from one Dart codebase.",
+      "stages": [
+        {
+          "title": "Dart foundations",
+          "goal": "Get comfortable with the language Flutter is written in.",
+          "steps": [
+            { "id": "fl-1-1", "title": "Learn Dart syntax, variables and types" },
+            { "id": "fl-1-2", "title": "Write functions, classes and use null safety" },
+            { "id": "fl-1-3", "title": "Work with lists, maps, async and Futures" },
+            { "id": "fl-1-4", "title": "Build two small command-line programs" }
+          ]
+        },
+        {
+          "title": "Flutter basics",
+          "goal": "Build screens and move between them.",
+          "steps": [
+            { "id": "fl-2-1", "title": "Install Flutter and run your first app" },
+            { "id": "fl-2-2", "title": "Learn widgets, layouts and Material design" },
+            { "id": "fl-2-3", "title": "Manage state (setState, then a package such as Riverpod)" },
+            { "id": "fl-2-4", "title": "Build forms, validation and navigation" }
+          ]
+        },
+        {
+          "title": "Data and backend",
+          "goal": "Connect your app to real data.",
+          "steps": [
+            { "id": "fl-3-1", "title": "Read and write JSON" },
+            { "id": "fl-3-2", "title": "Call a REST API and show the results" },
+            { "id": "fl-3-3", "title": "Use Firebase Authentication and Cloud Firestore" },
+            { "id": "fl-3-4", "title": "Store small settings locally on the device" }
+          ]
+        },
+        {
+          "title": "Ship and prove it",
+          "goal": "Make your work reliable and visible to employers.",
+          "steps": [
+            { "id": "fl-4-1", "title": "Write unit and widget tests" },
+            { "id": "fl-4-2", "title": "Keep your code on Git and GitHub" },
+            { "id": "fl-4-3", "title": "Build a release APK and test it on a phone" },
+            { "id": "fl-4-4", "title": "Finish two or three portfolio projects" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "web-developer",
+      "title": "Web Developer",
+      "summary": "Create websites and web apps with HTML, CSS and JavaScript.",
+      "stages": [
+        {
+          "title": "HTML and CSS",
+          "goal": "Build well-structured, good-looking pages.",
+          "steps": [
+            { "id": "wd-1-1", "title": "Write semantic HTML and forms" },
+            { "id": "wd-1-2", "title": "Lay out pages with Flexbox and Grid" },
+            { "id": "wd-1-3", "title": "Make pages responsive for phones and desktops" },
+            { "id": "wd-1-4", "title": "Learn the basics of accessibility" }
+          ]
+        },
+        {
+          "title": "JavaScript",
+          "goal": "Make pages interactive.",
+          "steps": [
+            { "id": "wd-2-1", "title": "Learn syntax, types and functions" },
+            { "id": "wd-2-2", "title": "Work with the DOM and events" },
+            { "id": "wd-2-3", "title": "Use fetch, JSON and async code" },
+            { "id": "wd-2-4", "title": "Debug with the browser developer tools" }
+          ]
+        },
+        {
+          "title": "Tools and frameworks",
+          "goal": "Work the way professional teams do.",
+          "steps": [
+            { "id": "wd-3-1", "title": "Use Git and GitHub" },
+            { "id": "wd-3-2", "title": "Use npm and a bundler such as Vite" },
+            { "id": "wd-3-3", "title": "Learn one framework (React or Vue)" },
+            { "id": "wd-3-4", "title": "Build an app that calls a public API" }
+          ]
+        },
+        {
+          "title": "Deploy and prove it",
+          "goal": "Put real work online.",
+          "steps": [
+            { "id": "wd-4-1", "title": "Deploy a site (for example GitHub Pages)" },
+            { "id": "wd-4-2", "title": "Build a small backend with Node or Firebase" },
+            { "id": "wd-4-3", "title": "Learn basic web security: HTTPS and input handling" },
+            { "id": "wd-4-4", "title": "Publish two or three portfolio projects" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python-developer",
+      "title": "Python Developer",
+      "summary": "Write scripts, tools and backend services in Python.",
+      "stages": [
+        {
+          "title": "Python core",
+          "goal": "Learn the language and its everyday tools.",
+          "steps": [
+            { "id": "py-1-1", "title": "Learn syntax, variables and control flow" },
+            { "id": "py-1-2", "title": "Write functions and use modules" },
+            { "id": "py-1-3", "title": "Use lists, dictionaries, sets and comprehensions" },
+            { "id": "py-1-4", "title": "Read and write files and handle errors" }
+          ]
+        },
+        {
+          "title": "Intermediate Python",
+          "goal": "Write code that others can maintain.",
+          "steps": [
+            { "id": "py-2-1", "title": "Learn object-oriented programming" },
+            { "id": "py-2-2", "title": "Use virtual environments and pip" },
+            { "id": "py-2-3", "title": "Write tests with pytest" },
+            { "id": "py-2-4", "title": "Explore the standard library" }
+          ]
+        },
+        {
+          "title": "Build applications",
+          "goal": "Turn skills into working programs.",
+          "steps": [
+            { "id": "py-3-1", "title": "Build a command-line tool" },
+            { "id": "py-3-2", "title": "Build a web API with Flask or FastAPI" },
+            { "id": "py-3-3", "title": "Learn SQL and connect to a database" },
+            { "id": "py-3-4", "title": "Call other APIs with the requests library" }
+          ]
+        },
+        {
+          "title": "Ship and prove it",
+          "goal": "Show your work and practise for interviews.",
+          "steps": [
+            { "id": "py-4-1", "title": "Keep your code on Git and GitHub" },
+            { "id": "py-4-2", "title": "Deploy a small service" },
+            { "id": "py-4-3", "title": "Practise data structures and algorithms" },
+            { "id": "py-4-4", "title": "Finish two or three portfolio projects" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "java-developer",
+      "title": "Java Developer",
+      "summary": "Build reliable backend and enterprise software with Java.",
+      "stages": [
+        {
+          "title": "Java core",
+          "goal": "Master the language fundamentals.",
+          "steps": [
+            { "id": "jv-1-1", "title": "Learn syntax, types and control flow" },
+            { "id": "jv-1-2", "title": "Understand classes, objects and OOP principles" },
+            { "id": "jv-1-3", "title": "Use collections and generics" },
+            { "id": "jv-1-4", "title": "Handle exceptions and file input/output" }
+          ]
+        },
+        {
+          "title": "Intermediate Java",
+          "goal": "Use modern Java and professional tooling.",
+          "steps": [
+            { "id": "jv-2-1", "title": "Use lambdas and streams" },
+            { "id": "jv-2-2", "title": "Build projects with Maven or Gradle" },
+            { "id": "jv-2-3", "title": "Write tests with JUnit" },
+            { "id": "jv-2-4", "title": "Learn the basics of threads and concurrency" }
+          ]
+        },
+        {
+          "title": "Backend development",
+          "goal": "Build services that talk to databases.",
+          "steps": [
+            { "id": "jv-3-1", "title": "Learn SQL and JDBC" },
+            { "id": "jv-3-2", "title": "Build a REST API with Spring Boot" },
+            { "id": "jv-3-3", "title": "Use JPA or Hibernate for data access" },
+            { "id": "jv-3-4", "title": "Add authentication to an API" }
+          ]
+        },
+        {
+          "title": "Ship and prove it",
+          "goal": "Show your work and prepare for interviews.",
+          "steps": [
+            { "id": "jv-4-1", "title": "Keep your code on Git and GitHub" },
+            { "id": "jv-4-2", "title": "Learn the basics of Docker" },
+            { "id": "jv-4-3", "title": "Practise data structures and algorithms" },
+            { "id": "jv-4-4", "title": "Finish two or three portfolio projects" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ui-ux-designer",
+      "title": "UI/UX Designer",
+      "summary": "Design products that are easy and pleasant to use.",
+      "stages": [
+        {
+          "title": "Design foundations",
+          "goal": "Learn the principles behind good interfaces.",
+          "steps": [
+            { "id": "ux-1-1", "title": "Learn layout, spacing and visual hierarchy" },
+            { "id": "ux-1-2", "title": "Study colour and typography" },
+            { "id": "ux-1-3", "title": "Check contrast and accessibility" },
+            { "id": "ux-1-4", "title": "Analyse three apps you use and note what works" }
+          ]
+        },
+        {
+          "title": "UX research",
+          "goal": "Understand users before designing.",
+          "steps": [
+            { "id": "ux-2-1", "title": "Run short user interviews" },
+            { "id": "ux-2-2", "title": "Write personas and user journeys" },
+            { "id": "ux-2-3", "title": "Plan the information architecture" },
+            { "id": "ux-2-4", "title": "Run a simple usability test" }
+          ]
+        },
+        {
+          "title": "Tools and prototyping",
+          "goal": "Turn ideas into testable designs.",
+          "steps": [
+            { "id": "ux-3-1", "title": "Sketch wireframes" },
+            { "id": "ux-3-2", "title": "Learn Figma: frames, components and auto layout" },
+            { "id": "ux-3-3", "title": "Build a clickable prototype" },
+            { "id": "ux-3-4", "title": "Learn the basics of a design system" }
+          ]
+        },
+        {
+          "title": "Portfolio",
+          "goal": "Show how you think, not just how it looks.",
+          "steps": [
+            { "id": "ux-4-1", "title": "Write one complete case study" },
+            { "id": "ux-4-2", "title": "Redesign part of an existing app" },
+            { "id": "ux-4-3", "title": "Ask for feedback and improve your work" },
+            { "id": "ux-4-4", "title": "Publish your portfolio online" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data-analyst",
+      "title": "Data Analyst",
+      "summary": "Turn raw data into answers that help people decide.",
+      "stages": [
+        {
+          "title": "Spreadsheets and statistics",
+          "goal": "Handle and describe data confidently.",
+          "steps": [
+            { "id": "da-1-1", "title": "Use formulas and pivot tables in Excel or Sheets" },
+            { "id": "da-1-2", "title": "Learn descriptive statistics" },
+            { "id": "da-1-3", "title": "Learn basic probability" },
+            { "id": "da-1-4", "title": "Practise cleaning messy data" }
+          ]
+        },
+        {
+          "title": "SQL",
+          "goal": "Ask questions of a database.",
+          "steps": [
+            { "id": "da-2-1", "title": "Use SELECT, WHERE and ORDER BY" },
+            { "id": "da-2-2", "title": "Combine tables with JOINs" },
+            { "id": "da-2-3", "title": "Summarise with GROUP BY and aggregates" },
+            { "id": "da-2-4", "title": "Learn subqueries and window functions" }
+          ]
+        },
+        {
+          "title": "Python for data",
+          "goal": "Analyse larger data sets with code.",
+          "steps": [
+            { "id": "da-3-1", "title": "Learn Python basics" },
+            { "id": "da-3-2", "title": "Use pandas to load, filter and group data" },
+            { "id": "da-3-3", "title": "Draw charts with matplotlib" },
+            { "id": "da-3-4", "title": "Work in Jupyter notebooks" }
+          ]
+        },
+        {
+          "title": "Communicate your findings",
+          "goal": "Make people understand and trust your analysis.",
+          "steps": [
+            { "id": "da-4-1", "title": "Build a dashboard (Power BI, Tableau or Looker Studio)" },
+            { "id": "da-4-2", "title": "Practise telling a story with data" },
+            { "id": "da-4-3", "title": "Complete two or three analysis projects" },
+            { "id": "da-4-4", "title": "Publish your projects on GitHub" }
+          ]
+        }
+      ]
+    }
+  ]
+}

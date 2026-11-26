@@ -1,0 +1,298 @@
+{
+  "questions": [
+    {
+      "id": "fl-01", "category": "Flutter",
+      "question": "Which kind of widget should you use when part of the screen must change as data changes?",
+      "options": ["StatelessWidget", "StatefulWidget", "Container", "SizedBox"],
+      "answerIndex": 1,
+      "explanation": "A StatefulWidget has a State object that can call setState to rebuild when data changes. A StatelessWidget never changes after it is built."
+    },
+    {
+      "id": "fl-02", "category": "Flutter",
+      "question": "What does hot reload do?",
+      "options": ["Restarts the app from scratch and clears all state", "Injects updated code into the running app and rebuilds the widgets, usually keeping state", "Builds a release APK", "Clears the pub cache"],
+      "answerIndex": 1,
+      "explanation": "Hot reload sends changed code into the running Dart VM and rebuilds the widget tree, so you see changes quickly and usually keep your state."
+    },
+    {
+      "id": "fl-03", "category": "Flutter",
+      "question": "In Dart, what does the ? in String? name mean?",
+      "options": ["The variable is optional to declare", "The variable is a constant", "The variable can hold null", "The variable is private"],
+      "answerIndex": 2,
+      "explanation": "A type ending in ? is nullable, so the variable may hold a String or null. This is part of Dart null safety."
+    },
+    {
+      "id": "fl-04", "category": "Flutter",
+      "question": "Which method must every StatelessWidget implement?",
+      "options": ["build", "initState", "setState", "dispose"],
+      "answerIndex": 0,
+      "explanation": "build returns the widget tree for the widget. initState, setState and dispose belong to State objects of StatefulWidgets."
+    },
+    {
+      "id": "fl-05", "category": "Flutter",
+      "question": "Which widget is best for a long scrollable list whose items are created only when needed?",
+      "options": ["Column inside a Row", "Stack", "Wrap", "ListView.builder"],
+      "answerIndex": 3,
+      "explanation": "ListView.builder creates items lazily as they scroll into view, which keeps long lists fast and light on memory."
+    },
+    {
+      "id": "fl-06", "category": "Flutter",
+      "question": "What is a Future in Dart?",
+      "options": ["A variable that never changes", "A widget that updates automatically", "An object representing a value or error that will be available later", "A way to run code on another computer"],
+      "answerIndex": 2,
+      "explanation": "A Future represents the result of an asynchronous operation, such as a network call. You use await or then to get the value when it is ready."
+    },
+    {
+      "id": "wd-01", "category": "Web Development",
+      "question": "Which CSS declaration turns an element into a flex container?",
+      "options": ["position: flex", "display: flex", "flex: container", "layout: flex"],
+      "answerIndex": 1,
+      "explanation": "display: flex makes the element a flex container, so its children can be laid out with Flexbox properties."
+    },
+    {
+      "id": "wd-02", "category": "Web Development",
+      "question": "What does === do in JavaScript?",
+      "options": ["Assigns a value", "Compares value and type without converting types", "Compares only the value after converting types", "Checks that two variables have the same name"],
+      "answerIndex": 1,
+      "explanation": "Strict equality (===) is true only when both the value and the type are the same, so 5 === '5' is false."
+    },
+    {
+      "id": "wd-03", "category": "Web Development",
+      "question": "Which HTTP status code means the requested resource was not found?",
+      "options": ["200", "301", "500", "404"],
+      "answerIndex": 3,
+      "explanation": "404 means Not Found. 200 is OK, 301 is a permanent redirect and 500 is a server error."
+    },
+    {
+      "id": "wd-04", "category": "Web Development",
+      "question": "What does DOM stand for?",
+      "options": ["Document Object Model", "Data Object Mapping", "Dynamic Overlay Manager", "Document Order Markup"],
+      "answerIndex": 0,
+      "explanation": "The Document Object Model is the tree of objects the browser builds from your HTML, which JavaScript can read and change."
+    },
+    {
+      "id": "wd-05", "category": "Web Development",
+      "question": "Which HTML attribute gives an image a text alternative for screen readers?",
+      "options": ["title", "src", "alt", "name"],
+      "answerIndex": 2,
+      "explanation": "The alt attribute describes the image. Screen readers read it aloud and browsers show it if the image cannot load."
+    },
+    {
+      "id": "wd-06", "category": "Web Development",
+      "question": "What are CSS media queries mainly used for?",
+      "options": ["Playing audio and video", "Loading images faster", "Applying different styles depending on things like screen width", "Sending data to a server"],
+      "answerIndex": 2,
+      "explanation": "Media queries apply styles only when conditions such as screen width are met. They are a key tool for responsive design."
+    },
+    {
+      "id": "py-01", "category": "Python",
+      "question": "Which of these Python types is mutable?",
+      "options": ["tuple", "str", "int", "list"],
+      "answerIndex": 3,
+      "explanation": "Lists can be changed after they are created. Tuples, strings and integers cannot be changed in place."
+    },
+    {
+      "id": "py-02", "category": "Python",
+      "question": "What does len([4, 8, 15]) return?",
+      "options": ["3", "15", "27", "2"],
+      "answerIndex": 0,
+      "explanation": "len returns the number of items in the list, which is 3."
+    },
+    {
+      "id": "py-03", "category": "Python",
+      "question": "Which command creates a virtual environment named env?",
+      "options": ["pip install env", "python -m venv env", "python --new env", "venv create env"],
+      "answerIndex": 1,
+      "explanation": "python -m venv env uses the built-in venv module. A virtual environment keeps a project's packages separate from other projects."
+    },
+    {
+      "id": "py-04", "category": "Python",
+      "question": "What does type({}) show in Python?",
+      "options": ["<class 'list'>", "<class 'set'>", "<class 'dict'>", "<class 'tuple'>"],
+      "answerIndex": 2,
+      "explanation": "Empty curly braces create a dictionary. An empty set has to be written set()."
+    },
+    {
+      "id": "py-05", "category": "Python",
+      "question": "Which statements are used to handle exceptions in Python?",
+      "options": ["try and except", "if and else", "for and while", "def and return"],
+      "answerIndex": 0,
+      "explanation": "Code that might fail goes in a try block, and the matching except block says what to do when an error happens."
+    },
+    {
+      "id": "py-06", "category": "Python",
+      "question": "What is pip used for?",
+      "options": ["Formatting code", "Running tests only", "Installing and managing Python packages", "Compiling Python to machine code"],
+      "answerIndex": 2,
+      "explanation": "pip downloads and installs packages from the Python Package Index and manages the versions you have installed."
+    },
+    {
+      "id": "jv-01", "category": "Java",
+      "question": "Which keyword makes one class inherit from another in Java?",
+      "options": ["implements", "inherits", "extends", "super"],
+      "answerIndex": 2,
+      "explanation": "A class uses extends to inherit from another class. implements is used for interfaces."
+    },
+    {
+      "id": "jv-02", "category": "Java",
+      "question": "Which method is the standard starting point of a Java program?",
+      "options": ["public static void main(String[] args)", "public void start()", "static void run()", "public Main()"],
+      "answerIndex": 0,
+      "explanation": "The JVM starts a program by calling public static void main(String[] args)."
+    },
+    {
+      "id": "jv-03", "category": "Java",
+      "question": "Which collection does not allow duplicate elements?",
+      "options": ["ArrayList", "LinkedList", "Set", "Vector"],
+      "answerIndex": 2,
+      "explanation": "A Set (for example HashSet) stores each element only once. Lists allow duplicates."
+    },
+    {
+      "id": "jv-04", "category": "Java",
+      "question": "What is the difference between == and equals() when comparing two String objects?",
+      "options": ["There is no difference", "== compares the text, equals() compares the memory addresses", "== compares references, equals() compares the text content", "equals() only works with numbers"],
+      "answerIndex": 2,
+      "explanation": "== checks whether both variables point to the same object. equals() checks whether the characters are the same."
+    },
+    {
+      "id": "jv-05", "category": "Java",
+      "question": "Which of these is NOT a primitive type in Java?",
+      "options": ["int", "boolean", "double", "String"],
+      "answerIndex": 3,
+      "explanation": "String is a class (an object type). int, boolean and double are primitives."
+    },
+    {
+      "id": "jv-06", "category": "Java",
+      "question": "What does the JVM do?",
+      "options": ["Runs Java bytecode on your computer", "Designs user interfaces", "Stores data in tables", "Converts Java to Python"],
+      "answerIndex": 0,
+      "explanation": "The Java Virtual Machine runs compiled Java bytecode, which is why the same program can run on different operating systems."
+    },
+    {
+      "id": "ux-01", "category": "UI/UX Design",
+      "question": "What is a wireframe?",
+      "options": ["A finished, fully coloured design", "A low-detail layout that shows structure and content placement", "A piece of code", "A user survey"],
+      "answerIndex": 1,
+      "explanation": "Wireframes are simple sketches of a screen's structure, made before colours and detailed visuals are decided."
+    },
+    {
+      "id": "ux-02", "category": "UI/UX Design",
+      "question": "For normal-size text, what minimum contrast ratio does WCAG level AA require?",
+      "options": ["1.5 to 1", "2 to 1", "3.5 to 1", "4.5 to 1"],
+      "answerIndex": 3,
+      "explanation": "WCAG AA asks for at least 4.5:1 for normal text and 3:1 for large text, so more people can read it comfortably."
+    },
+    {
+      "id": "ux-03", "category": "UI/UX Design",
+      "question": "What is the main goal of usability testing?",
+      "options": ["Choosing the brand colours", "Watching real people use the design to find problems", "Writing the code faster", "Counting how many screens there are"],
+      "answerIndex": 1,
+      "explanation": "Usability testing shows where real users get confused or stuck, so you can fix those problems before launch."
+    },
+    {
+      "id": "ux-04", "category": "UI/UX Design",
+      "question": "What is a user persona?",
+      "options": ["A real customer's private data", "A logo style guide", "A list of app features", "A fictional but research-based profile of a group of users"],
+      "answerIndex": 3,
+      "explanation": "A persona summarises the goals, needs and habits of a typical user group, based on research, to guide design decisions."
+    },
+    {
+      "id": "ux-05", "category": "UI/UX Design",
+      "question": "What does visual hierarchy do?",
+      "options": ["Guides the eye to the most important things first using size, colour and spacing", "Sorts files into folders", "Makes every element the same size", "Hides secondary content"],
+      "answerIndex": 0,
+      "explanation": "Hierarchy tells users what to look at first and what comes next, using differences in size, weight, colour and space."
+    },
+    {
+      "id": "ux-06", "category": "UI/UX Design",
+      "question": "Which statement best describes the difference between UI and UX?",
+      "options": ["They mean exactly the same thing", "UI is about the look and controls of the screens, UX is about the whole experience of using the product", "UX is only about colours, UI is only about code", "UI is for websites, UX is for apps"],
+      "answerIndex": 1,
+      "explanation": "UI covers what users see and touch. UX covers the full experience, including how easy and useful the product is."
+    },
+    {
+      "id": "da-01", "category": "Data Analysis",
+      "question": "Which SQL clause filters rows before they are grouped?",
+      "options": ["HAVING", "ORDER BY", "WHERE", "LIMIT"],
+      "answerIndex": 2,
+      "explanation": "WHERE filters individual rows before GROUP BY. HAVING filters the groups after they are formed."
+    },
+    {
+      "id": "da-02", "category": "Data Analysis",
+      "question": "Which join returns only the rows that have matching values in both tables?",
+      "options": ["LEFT JOIN", "INNER JOIN", "FULL OUTER JOIN", "CROSS JOIN"],
+      "answerIndex": 1,
+      "explanation": "INNER JOIN keeps only rows where the join condition matches in both tables."
+    },
+    {
+      "id": "da-03", "category": "Data Analysis",
+      "question": "What is the median of 1, 3, 5, 7, 100?",
+      "options": ["5", "3", "23.2", "7"],
+      "answerIndex": 0,
+      "explanation": "The median is the middle value of the sorted list, which is 5. Unlike the mean (23.2), it is not pulled up by the outlier 100."
+    },
+    {
+      "id": "da-04", "category": "Data Analysis",
+      "question": "Which chart is usually best for showing how a value changes over time?",
+      "options": ["Pie chart", "Line chart", "Scatter plot of unrelated values", "Word cloud"],
+      "answerIndex": 1,
+      "explanation": "A line chart connects points in time order, which makes trends and changes easy to see."
+    },
+    {
+      "id": "da-05", "category": "Data Analysis",
+      "question": "What is data cleaning?",
+      "options": ["Deleting all old data", "Making charts look nicer", "Encrypting the database", "Finding and fixing errors, duplicates and missing values in data"],
+      "answerIndex": 3,
+      "explanation": "Cleaning prepares data for analysis by correcting mistakes, removing duplicates and dealing with missing values."
+    },
+    {
+      "id": "da-06", "category": "Data Analysis",
+      "question": "Which SQL function counts the number of rows?",
+      "options": ["SUM()", "COUNT()", "TOTAL()", "ROWS()"],
+      "answerIndex": 1,
+      "explanation": "COUNT() returns how many rows (or non-null values) there are. SUM() adds up numeric values."
+    },
+    {
+      "id": "hr-01", "category": "HR and General",
+      "question": "What is a good way to answer 'Tell me about yourself' in an interview?",
+      "options": ["Read your whole life story", "Give a short summary of your background, skills and why you fit this role", "Say there is nothing interesting to tell", "Repeat the job advert word for word"],
+      "answerIndex": 1,
+      "explanation": "Keep it brief and relevant: who you are professionally, what you can do, and why you are interested in this role."
+    },
+    {
+      "id": "hr-02", "category": "HR and General",
+      "question": "What is the best response when you do not know the answer to a technical question?",
+      "options": ["Make something up confidently", "Stay silent", "Say honestly that you are not sure and explain how you would work it out", "Change the subject"],
+      "answerIndex": 2,
+      "explanation": "Honesty plus a clear way of thinking shows maturity. Guessing wildly can look worse than admitting a gap."
+    },
+    {
+      "id": "hr-03", "category": "HR and General",
+      "question": "What does the STAR method stand for?",
+      "options": ["Skills, Talent, Ability, Results", "Strategy, Teamwork, Action, Review", "Start, Think, Act, Repeat", "Situation, Task, Action, Result"],
+      "answerIndex": 3,
+      "explanation": "STAR helps you answer behavioural questions: describe the Situation, your Task, the Action you took and the Result."
+    },
+    {
+      "id": "hr-04", "category": "HR and General",
+      "question": "Why should you research a company before an interview?",
+      "options": ["To show real interest and tailor your answers", "It is never useful", "To criticise their products", "Only to find the salary"],
+      "answerIndex": 0,
+      "explanation": "Knowing what the company does lets you give relevant answers and ask better questions, which shows genuine interest."
+    },
+    {
+      "id": "hr-05", "category": "HR and General",
+      "question": "How should you answer 'What is your biggest weakness?'",
+      "options": ["Say you have none", "Name a real weakness and explain what you are doing to improve it", "Name a skill the job requires", "Refuse to answer"],
+      "answerIndex": 1,
+      "explanation": "Interviewers want self-awareness. A real, non-critical weakness with the steps you are taking shows honesty and growth."
+    },
+    {
+      "id": "hr-06", "category": "HR and General",
+      "question": "Which is a good question to ask the interviewer at the end?",
+      "options": ["How early can I leave each day?", "Do you check social media accounts?", "How will success be measured in this role during the first months?", "Can I skip the probation period?"],
+      "answerIndex": 2,
+      "explanation": "Questions about expectations, the team and how success is measured show that you are serious about doing the job well."
+    }
+  ]
+}

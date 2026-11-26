@@ -1,0 +1,234 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------- helpers ----------
+    function signedIn() {
+      return request.auth != null;
+    }
+    // "admin" is a custom claim set ONLY by the server-side script.
+    function isAdmin() {
+      return signedIn() && request.auth.token.get('admin', false) == true;
+    }
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+    function incoming() {
+      return request.resource.data;
+    }
+    function appStatuses() {
+      return ['applied', 'under_review', 'shortlisted', 'interview', 'offered', 'rejected'];
+    }
+    function jobIsPublished(jobId, companyId) {
+      let job = get(/databases/$(database)/documents/jobs/$(jobId)).data;
+      return job.status == 'published' && job.companyId == companyId;
+    }
+
+    // ---------- validation ----------
+    function validCompany(d) {
+      return d.keys().hasOnly(['name', 'industry', 'location', 'description', 'website',
+                               'careersUrl', 'logoUrl', 'isDemo', 'verificationStatus', 'published',
+                               'createdAt', 'updatedAt'])
+        && d.keys().hasAll(['name', 'industry', 'location', 'description', 'isDemo',
+                            'verificationStatus', 'published', 'createdAt', 'updatedAt'])
+        && d.name is string && d.name.size() > 0 && d.name.size() <= 120
+        && d.industry is string && d.industry.size() <= 80
+        && d.location is string && d.location.size() <= 120
+        && d.description is string && d.description.size() <= 4000
+        && (!('website' in d) || d.website == null || (d.website is string && d.website.size() <= 300))
+        && (!('logoUrl' in d) || d.logoUrl == null || (d.logoUrl is string && d.logoUrl.size() <= 1000))
+        && (!('careersUrl' in d) || d.careersUrl == null || (d.careersUrl is string && d.careersUrl.size() <= 300 && d.careersUrl.matches('https://.*')))
+        && d.isDemo is bool
+        && d.published is bool
+        && d.verificationStatus in ['unverified', 'pending', 'verified', 'rejected'];
+    }
+
+    function validJob(d) {
+      return d.keys().hasOnly(['companyId', 'title', 'description', 'responsibilities',
+                               'location', 'workArrangement', 'employmentType', 'salaryMin',
+                               'salaryMax', 'requiredSkills', 'experienceRequired', 'status', 'applyUrl', 'sourceVerified',
+                               'isDemo', 'createdAt', 'updatedAt'])
+        && d.keys().hasAll(['companyId', 'title', 'description', 'location', 'workArrangement',
+                            'employmentType', 'requiredSkills', 'experienceRequired', 'status',
+                            'isDemo', 'createdAt', 'updatedAt'])
+        && d.companyId is string && d.companyId.size() > 0
+        && d.title is string && d.title.size() > 0 && d.title.size() <= 150
+        && d.description is string && d.description.size() <= 6000
+        && d.location is string && d.location.size() <= 120
+        && d.workArrangement in ['onsite', 'remote', 'hybrid']
+        && d.employmentType in ['full_time', 'part_time', 'internship', 'contract']
+        && d.requiredSkills is list && d.requiredSkills.size() <= 30
+        && d.experienceRequired is string && d.experienceRequired.size() <= 80
+        && d.status in ['draft', 'published', 'closed']
+        && d.isDemo is bool
+        && (!('salaryMin' in d) || d.salaryMin == null || d.salaryMin is number)
+        && (!('salaryMax' in d) || d.salaryMax == null || d.salaryMax is number)
+        && (!('responsibilities' in d) || d.responsibilities is list)
+        && (!('applyUrl' in d) || d.applyUrl == null || (d.applyUrl is string && d.applyUrl.size() <= 500 && d.applyUrl.matches('https://.*')))
+        && (!('sourceVerified' in d) || d.sourceVerified is bool);
+    }
+
+    // ---------- companies ----------
+    match /companies/{companyId} {
+      allow read: if isAdmin() || (signedIn() && resource.data.published == true);
+      allow create: if isAdmin()
+        && validCompany(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && validCompany(incoming())
+        && incoming().createdAt == resource.data.createdAt
+        && incoming().updatedAt == request.time;
+      allow delete: if isAdmin();
+    }
+
+    // ---------- jobs ----------
+    match /jobs/{jobId} {
+      allow read: if isAdmin() || (signedIn() && resource.data.status == 'published');
+      allow create: if isAdmin()
+        && validJob(incoming())
+        && exists(/databases/$(database)/documents/companies/$(incoming().companyId))
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && validJob(incoming())
+        && incoming().createdAt == resource.data.createdAt
+        && incoming().updatedAt == request.time;
+      allow delete: if isAdmin();
+    }
+
+    // ---------- applications ----------
+    // Document ID is "<uid>_<jobId>", so one user can apply once per job.
+    // A second create becomes an update, and users are not allowed to update.
+    match /applications/{applicationId} {
+      allow read: if isAdmin() || (signedIn() && resource.data.userId == request.auth.uid);
+
+      allow create: if signedIn()
+        && incoming().keys().hasOnly(['jobId', 'companyId', 'userId', 'status',
+                                      'appliedAt', 'statusHistory', 'note'])
+        && incoming().keys().hasAll(['jobId', 'companyId', 'userId', 'status',
+                                     'appliedAt', 'statusHistory'])
+        && applicationId == request.auth.uid + '_' + incoming().jobId
+        && incoming().userId == request.auth.uid
+        && incoming().status == 'applied'
+        && incoming().appliedAt == request.time
+        && incoming().statusHistory is list
+        && incoming().statusHistory.size() == 1
+        && (!('note' in incoming()) || (incoming().note is string && incoming().note.size() <= 1000))
+        && jobIsPublished(incoming().jobId, incoming().companyId);
+
+      // Only Admins change status, and only these fields.
+      allow update: if isAdmin()
+        && incoming().diff(resource.data).affectedKeys().hasOnly(['status', 'statusHistory', 'updatedAt'])
+        && incoming().status in appStatuses();
+
+      allow delete: if isAdmin();
+    }
+
+    // ---------- saved jobs (private to each user) ----------
+    match /saved_jobs/{uid}/items/{jobId} {
+      allow read, delete: if isOwner(uid);
+      allow create: if isOwner(uid)
+        && incoming().keys().hasOnly(['jobId', 'savedAt'])
+        && incoming().jobId == jobId
+        && incoming().savedAt == request.time;
+      allow update: if false;
+    }
+
+    // ---------- job reports ----------
+    // Only Admins can read reports, so reporter details stay private.
+    match /job_reports/{reportId} {
+      allow read: if isAdmin();
+
+      allow create: if signedIn()
+        && incoming().keys().hasOnly(['jobId', 'reporterUid', 'reason', 'description',
+                                      'createdAt', 'status'])
+        && incoming().keys().hasAll(['jobId', 'reporterUid', 'reason', 'createdAt', 'status'])
+        && reportId == request.auth.uid + '_' + incoming().jobId
+        && incoming().reporterUid == request.auth.uid
+        && incoming().reason in ['scam', 'misleading', 'fake_company', 'inappropriate', 'other']
+        && (!('description' in incoming()) || (incoming().description is string && incoming().description.size() <= 1000))
+        && incoming().status == 'pending'
+        && incoming().createdAt == request.time
+        && exists(/databases/$(database)/documents/jobs/$(incoming().jobId));
+
+      allow update: if isAdmin()
+        && incoming().diff(resource.data).affectedKeys().hasOnly(['status', 'moderationNote', 'resolvedAt'])
+        && incoming().status in ['pending', 'resolved', 'rejected'];
+
+      allow delete: if isAdmin();
+    }
+
+    // ---------- user profiles (each person's own record) ----------
+    // "role" here is informational only. Admin rights come from the custom
+    // claim, so nothing in this record can make anyone an admin.
+    match /users/{uid} {
+      function profileKeys() {
+        return ['name', 'email', 'phone', 'photoUrl', 'role', 'active', 'designation',
+                'careerObjective', 'skills', 'experienceLevel', 'education', 'experience',
+                'resumeUrl', 'createdAt', 'updatedAt'];
+      }
+      function validProfile(d) {
+        return d.keys().hasOnly(profileKeys())
+          && d.keys().hasAll(['name', 'email', 'role', 'active', 'createdAt', 'updatedAt'])
+          && d.name is string && d.name.size() <= 80
+          && d.email is string && d.email.size() <= 200
+          && d.role == 'user'
+          && d.active == true
+          && d.updatedAt == request.time
+          && (!('phone' in d) || (d.phone is string && d.phone.size() <= 30))
+          && (!('photoUrl' in d) || (d.photoUrl is string && d.photoUrl.size() <= 1000))
+          && (!('designation' in d) || (d.designation is string && d.designation.size() <= 100))
+          && (!('careerObjective' in d) || (d.careerObjective is string && d.careerObjective.size() <= 1000))
+          && (!('experienceLevel' in d) || d.experienceLevel in ['fresher', 'experienced'])
+          && (!('resumeUrl' in d) || (d.resumeUrl is string && d.resumeUrl.size() <= 1000))
+          && (!('skills' in d) || (d.skills is list && d.skills.size() <= 50))
+          && (!('education' in d) || (d.education is list && d.education.size() <= 10))
+          && (!('experience' in d) || (d.experience is list && d.experience.size() <= 10));
+      }
+
+      allow read: if request.auth != null && (request.auth.uid == uid || isAdmin());
+
+      allow create: if request.auth != null && request.auth.uid == uid
+        && validProfile(request.resource.data)
+        && request.resource.data.createdAt == request.time;
+
+      allow update: if request.auth != null && request.auth.uid == uid
+        && validProfile(request.resource.data)
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.email == resource.data.email;
+
+      allow delete: if false;
+    }
+
+// ---------- feedback (users send, only admins read) ----------
+    match /feedback/{feedbackId} {
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['uid', 'email', 'name', 'category', 'message', 'status', 'createdAt'])
+        && request.resource.data.keys().hasAll(['uid', 'category', 'message', 'status', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.category in ['bug', 'suggestion', 'job_posting', 'account', 'other']
+        && request.resource.data.message is string
+        && request.resource.data.message.size() >= 10
+        && request.resource.data.message.size() <= 2000
+        && request.resource.data.status == 'new'
+        && request.resource.data.createdAt == request.time
+        && (!('email' in request.resource.data) || (request.resource.data.email is string && request.resource.data.email.size() <= 200))
+        && (!('name' in request.resource.data) || (request.resource.data.name is string && request.resource.data.name.size() <= 80));
+
+      allow read: if isAdmin();
+
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && request.resource.data.status in ['new', 'reviewed'];
+
+      allow delete: if false;
+    }
+
+    // ---------- everything else is denied ----------
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

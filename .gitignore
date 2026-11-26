@@ -69,3 +69,6 @@ jobconnect-admin-key.json
 .firebase/
 firebase-debug.log
 firestore-debug.log
+
+build_log.txt
+build_error.txt

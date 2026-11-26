@@ -72,3 +72,13 @@ firestore-debug.log
 
 build_log.txt
 build_error.txt
+
+# Secrets and signing
+.env
+.env.*
+*.pem
+*.p12
+*.jks
+*.keystore
+key.properties
+android/key.properties
